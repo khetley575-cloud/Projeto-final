@@ -17,11 +17,11 @@ botoesQuiz.forEach((botao) => {
   });
 });
 
-// LETRAS / SÍMBOLOS SE MEXENDO NO MODO ESCURO
+// LETRAS / SÍMBOLOS BEM VISÍVEIS E EM CAMADAS NO MODO ESCURO
 const containerLetras = document.getElementById("bg-letras-escuro");
 const tokensSO = ["0", "1", "OS", "CPU", "RAM", "I/O", "PID", "SYS", "K", "S", "O", "X", "Z"];
 
-function criarLetrasModoEscuro(quantidade = 28) {
+function criarLetrasModoEscuro(quantidade = 36) {
   if (!containerLetras || containerLetras.childElementCount > 0) return;
 
   const fragmento = document.createDocumentFragment();
@@ -31,18 +31,24 @@ function criarLetrasModoEscuro(quantidade = 28) {
     span.className = "letra-flutuante";
     span.textContent = tokensSO[i % tokensSO.length];
 
-    const left = (i * 19 + ((i * 37) % 29)) % 96;
-    const top = (i * 23 + ((i * 41) % 31)) % 94;
-    const tamanho = 14 + (i % 4) * 5;
-    const duracao = 11 + (i % 7) * 2.5;
-    const atraso = -(i % 8) * 1.4;
-    const dx = (i % 2 === 0 ? 1 : -1) * (10 + (i % 5) * 4);
-    const dy = -16 - (i % 4) * 6;
-    const dyFim = -30 - (i % 5) * 7;
+    // Distribuição espalhada pela viewport com camadas de profundidade
+    const left = (i * 17 + ((i * 31) % 27)) % 95;
+    const top = (i * 21 + ((i * 29) % 25)) % 92;
+    const camadaDestaque = i % 3 === 0;
+    const tamanho = camadaDestaque ? 22 + (i % 3) * 6 : 15 + (i % 3) * 4;
+    const opacidade = camadaDestaque ? 0.56 : 0.28;
+    const brilho = camadaDestaque ? 0.65 : 0.25;
+    const duracao = 9 + (i % 6) * 2;
+    const atraso = -(i % 7) * 1.3;
+    const dx = (i % 2 === 0 ? 1 : -1) * (16 + (i % 5) * 6);
+    const dy = -22 - (i % 4) * 8;
+    const dyFim = -42 - (i % 5) * 9;
 
     span.style.left = `${left}%`;
     span.style.top = `${top}%`;
     span.style.fontSize = `${tamanho}px`;
+    span.style.setProperty("--opacidade", String(opacidade));
+    span.style.setProperty("--brilho", String(brilho));
     span.style.setProperty("--duracao", `${duracao}s`);
     span.style.setProperty("--atraso", `${atraso}s`);
     span.style.setProperty("--dx", `${dx}px`);
