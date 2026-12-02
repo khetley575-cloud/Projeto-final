@@ -1,17 +1,17 @@
-// QUIZ
+// QUIZ INTERATIVO
 function responder(opcao) {
   const resultado = document.getElementById("resultado");
 
   if (opcao === "Linux") {
-    resultado.textContent = "✅ Parabéns! Você acertou!";
-    resultado.style.color = "#22c55e";
+    resultado.textContent = "✅ Parabéns! Você acertou — o Linux é amplamente conhecido pelo seu código aberto.";
+    resultado.style.color = "#16a34a";
   } else {
     resultado.textContent = "❌ Não foi dessa vez. Tente novamente!";
-    resultado.style.color = "#ef4444";
+    resultado.style.color = "#dc2626";
   }
 }
 
-// MODO ESCURO
+// ALTERNÂNCIA DE TEMA (CLARO / ESCURO)
 const botaoTema = document.getElementById("tema");
 
 botaoTema.addEventListener("click", function () {
