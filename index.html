@@ -8,7 +8,22 @@
 </head>
 <body>
 
-  <!-- HEADER E HERO ENTRAM AQUI -->
+  <header>
+    <div><strong>Sistemas Operacionais</strong></div>
+    <nav>
+      <a href="#tipos">Principais SOs</a>
+      <a href="#quiz">Quiz</a>
+      <button type="button" id="tema">🌙 Modo escuro</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Mundo dos <span>Sistemas Operacionais</span></h1>
+      <p>Conheça os principais sistemas operacionais utilizados em computadores, servidores e dispositivos móveis, e teste seus conhecimentos no quiz.</p>
+      <a href="#tipos" class="botao">Explorar Sistemas</a>
+    </div>
+  </section>
 
   <section id="tipos" class="fundo">
     <h2>Principais Sistemas Operacionais</h2>
@@ -52,7 +67,22 @@
     </div>
   </section>
 
-  <!-- OUTRAS SEÇÕES (TIMELINE, TABELA, QUIZ, FOOTER) ENTRAM AQUI -->
+  <section id="quiz">
+    <h2>Quiz: Sistemas Operacionais</h2>
+    <p>Qual destes sistemas operacionais é conhecido por ser de código aberto?</p>
+
+    <div class="opcoes-quiz">
+      <button type="button" onclick="responder('Windows')">Windows</button>
+      <button type="button" onclick="responder('Linux')">Linux</button>
+      <button type="button" onclick="responder('iOS')">iOS</button>
+    </div>
+
+    <p id="resultado"></p>
+  </section>
+
+  <footer>
+    <p>Mundo dos Sistemas Operacionais — Projeto Web</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
