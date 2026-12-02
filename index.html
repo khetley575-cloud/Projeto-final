@@ -3,156 +3,240 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mundo dos Sistemas Operacionais — Prof. Celso</title>
+  <title>Mundo dos Sistemas Operacionais</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header>
     <div><strong>Sistemas Operacionais</strong></div>
-    <nav>
-      <a href="#tipos">Principais SOs</a>
+    <nav aria-label="Navegação principal">
+      <a href="#o-que-e">O que é SO</a>
+      <a href="#tipos">Tipos e Destaques</a>
       <a href="#linha-do-tempo">História</a>
       <a href="#comparativo">Comparativo</a>
+      <a href="#especificos">Aprofundamento</a>
       <a href="#quiz">Quiz</a>
+      <a href="#referencias">Referências</a>
       <button type="button" id="tema">🌙 Modo escuro</button>
     </nav>
   </header>
 
   <section class="hero">
     <div class="hero-content">
+      <span class="badge">Projeto Acadêmico • Sistemas Operacionais</span>
       <h1>Mundo dos <span>Sistemas Operacionais</span></h1>
-      <p>Atividade proposta pelo Prof. Celso: explore o funcionamento, a evolução e os principais tipos de sistemas operacionais.</p>
-      <a href="#tipos" class="botao">Explorar Sistemas</a>
+      <p>Bem-vindo! Este portal reúne conceitos fundamentais, tipos de sistemas, evolução histórica, comparativos e aprofundamentos para facilitar o estudo de Sistemas Operacionais.</p>
+      <div class="hero-acoes">
+        <a href="#o-que-e" class="botao">Começar Leitura</a>
+        <a href="#tipos" class="botao-secundario">Ver Sistemas</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="o-que-e">
+    <h2>O que são Sistemas Operacionais?</h2>
+    <p>Um <strong>Sistema Operacional (SO)</strong> é o software principal que atua como intermediário entre o <strong>hardware</strong> (processador, memória, disco, periféricos) e os <strong>programas/usuários</strong>, coordenando o uso dos recursos de forma segura e organizada.</p>
+
+    <div class="grid-duplo">
+      <article class="painel">
+        <h3>Funções Essenciais</h3>
+        <ul class="lista-clean">
+          <li><strong>Gerenciamento de processos:</strong> cria, agenda e encerra tarefas em execução na CPU.</li>
+          <li><strong>Gerenciamento de memória:</strong> aloca e libera espaço na memória RAM entre os programas.</li>
+          <li><strong>Gerenciamento de arquivos:</strong> organiza pastas, permissões e leitura/escrita no armazenamento.</li>
+          <li><strong>Gerenciamento de E/S:</strong> controla dispositivos de entrada e saída via drivers.</li>
+        </ul>
+      </article>
+
+      <article class="painel">
+        <h3>Componentes Principais</h3>
+        <ul class="lista-clean">
+          <li><strong>Kernel (Núcleo):</strong> parte central que conversa diretamente com o hardware, gerencia processos, memória e chamadas de sistema.</li>
+          <li><strong>Interface do Usuário:</strong> camada por onde o usuário interage, seja por interface gráfica (GUI) ou linha de comando (CLI/Shell).</li>
+          <li><strong>Bibliotecas e Serviços do Sistema:</strong> utilitários e APIs que permitem aos aplicativos rodar com estabilidade.</li>
+        </ul>
+      </article>
     </div>
   </section>
 
   <section id="tipos" class="fundo">
-    <h2>Principais Sistemas Operacionais</h2>
-    <p>Confira alguns dos sistemas operacionais mais utilizados em computadores, servidores e dispositivos móveis.</p>
+    <h2>Tipos e Destaques de Sistemas Operacionais</h2>
+    <p>Conheça os principais sistemas agrupados por categoria de uso, com links oficiais para consulta.</p>
+
+    <div class="subsecoes-tipos">
+      <div class="subgrupo">
+        <h3>💻 Sistemas para Desktop</h3>
+        <p>Voltados para computadores pessoais, estações de trabalho e notebooks.</p>
+      </div>
+      <div class="subgrupo">
+        <h3>📱 Sistemas para Dispositivos Móveis</h3>
+        <p>Otimizados para telas sensíveis ao toque, bateria e conectividade em smartphones e tablets.</p>
+      </div>
+      <div class="subgrupo">
+        <h3>🖥️ Sistemas para Servidores</h3>
+        <p>Projetados para alta disponibilidade, rede, virtualização, serviços corporativos e nuvem.</p>
+      </div>
+    </div>
 
     <div class="cards">
       <article class="card">
         <img src="https://cdn.pixabay.com/photo/2016/11/19/14/00/code-1839406_1280.jpg" alt="Ambiente de trabalho em computador" width="320" height="160">
+        <span class="categoria-tag">Desktop</span>
         <h3>🪟 Windows</h3>
-        <p>Sistema desenvolvido pela Microsoft, muito presente em desktops e notebooks.</p>
-        <a class="link-so" href="https://www.microsoft.com/pt-br/windows" target="_blank" rel="noopener noreferrer">Acessar Windows</a>
+        <p>Desenvolvido pela Microsoft, possui ampla compatibilidade de softwares e jogos para PCs.</p>
+        <a class="link-so" href="https://www.microsoft.com/pt-br/windows" target="_blank" rel="noopener noreferrer">Site oficial do Windows</a>
       </article>
 
       <article class="card">
         <img src="https://cdn.pixabay.com/photo/2015/05/31/10/55/man-791049_1280.jpg" alt="Notebook em mesa de trabalho" width="320" height="160">
+        <span class="categoria-tag">Desktop</span>
         <h3>🍎 macOS</h3>
-        <p>Sistema operacional da Apple voltado para computadores Mac.</p>
-        <a class="link-so" href="https://www.apple.com/br/macos/" target="_blank" rel="noopener noreferrer">Acessar macOS</a>
+        <p>Sistema da Apple exclusivo para computadores Mac, baseado em arquitetura UNIX e foco em integração.</p>
+        <a class="link-so" href="https://www.apple.com/br/macos/" target="_blank" rel="noopener noreferrer">Site oficial do macOS</a>
       </article>
 
       <article class="card">
         <img src="https://cdn.pixabay.com/photo/2017/08/10/08/47/laptop-2620118_1280.jpg" alt="Terminal e código em laptop" width="320" height="160">
+        <span class="categoria-tag">Desktop & Servidor</span>
         <h3>🐧 Linux</h3>
-        <p>Família de sistemas de código aberto amplamente usada em servidores e desenvolvimento.</p>
-        <a class="link-so" href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">Acessar Linux</a>
+        <p>Sistema de código aberto baseado no kernel Linux, presente em desktops, servidores e supercomputadores.</p>
+        <a class="link-so" href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">Portal do Kernel Linux</a>
       </article>
 
       <article class="card">
         <img src="https://cdn.pixabay.com/photo/2016/12/09/11/33/smartphone-1894723_1280.jpg" alt="Smartphone em uso" width="320" height="160">
+        <span class="categoria-tag">Dispositivos Móveis</span>
         <h3>🤖 Android</h3>
-        <p>Sistema baseado no kernel Linux, muito utilizado em smartphones e tablets.</p>
-        <a class="link-so" href="https://www.android.com/intl/pt_br/" target="_blank" rel="noopener noreferrer">Acessar Android</a>
+        <p>Baseado no kernel Linux, é amplamente utilizado em smartphones, tablets e sistemas embarcados.</p>
+        <a class="link-so" href="https://www.android.com/intl/pt_br/" target="_blank" rel="noopener noreferrer">Site oficial do Android</a>
       </article>
 
       <article class="card">
         <img src="https://cdn.pixabay.com/photo/2014/08/05/10/27/iphone-410311_1280.jpg" alt="Dispositivo móvel iPhone" width="320" height="160">
+        <span class="categoria-tag">Dispositivos Móveis</span>
         <h3>📱 iOS</h3>
-        <p>Sistema operacional móvel da Apple desenvolvido para iPhones.</p>
-        <a class="link-so" href="https://www.apple.com/br/ios/" target="_blank" rel="noopener noreferrer">Acessar iOS</a>
+        <p>Sistema móvel da Apple para iPhones, conhecido pela fluidez, atualizações unificadas e segurança.</p>
+        <a class="link-so" href="https://www.apple.com/br/ios/" target="_blank" rel="noopener noreferrer">Site oficial do iOS</a>
       </article>
 
       <article class="card">
         <img src="https://cdn.pixabay.com/photo/2018/05/08/08/44/artificial-intelligence-3382507_1280.jpg" alt="Infraestrutura e servidores de rede" width="320" height="160">
+        <span class="categoria-tag">Servidores</span>
         <h3>🖥️ Windows Server</h3>
-        <p>Edição da Microsoft voltada para servidores, redes empresariais e serviços em nuvem.</p>
-        <a class="link-so" href="https://www.microsoft.com/pt-br/windows-server" target="_blank" rel="noopener noreferrer">Acessar Windows Server</a>
+        <p>Edição da Microsoft voltada para servidores, Active Directory, redes empresariais e serviços em nuvem.</p>
+        <a class="link-so" href="https://www.microsoft.com/pt-br/windows-server" target="_blank" rel="noopener noreferrer">Site do Windows Server</a>
       </article>
     </div>
   </section>
 
   <section id="linha-do-tempo">
-    <h2>Evolução dos Sistemas Operacionais</h2>
+    <h2>História dos Sistemas Operacionais</h2>
+    <p>Dos primeiros computadores sem sistema operacional até os ambientes modernos, passando por clássicos marcantes.</p>
+
     <div class="timeline">
       <div>
-        <h3>Geração 0 e 1 (Anos 1940–1950)</h3>
-        <p>Computadores operavam por painéis de chaves, cartões perfurados e execução manual sem sistema operacional estruturado.</p>
+        <h3>Primórdios e Sistemas em Lote (Anos 1940–1960)</h3>
+        <p>No início, programas eram carregados manualmente por painéis ou cartões perfurados. Com os monitores residentes e sistemas <em>batch</em> (em lote), jobs passaram a ser executados em sequência com menos desperdício de tempo.</p>
       </div>
       <div>
-        <h3>Sistemas em Lote / Batch (Anos 1950–1960)</h3>
-        <p>Agrupamento de tarefas em lotes para reduzir o tempo ocioso entre um programa e outro.</p>
+        <h3>Multiprogramação, UNIX e MS-DOS (Anos 1960–1980)</h3>
+        <p>Surgiram a multiprogramação e o tempo compartilhado, impulsionando o <strong>UNIX</strong>. Nos anos 1980, o <strong>MS-DOS</strong> ganhou destaque nos microcomputadores IBM PC com interface em linha de comando.</p>
       </div>
       <div>
-        <h3>Multiprogramação e Tempo Compartilhado (Anos 1960–1970)</h3>
-        <p>Vários processos na memória e divisão do tempo da CPU entre usuários, consolidando conceitos como o UNIX.</p>
+        <h3>Evolução do Windows e do Linux (Anos 1980–2000)</h3>
+        <p>O <strong>Windows</strong> evoluiu de uma interface gráfica sobre o MS-DOS para arquiteturas de 32 e 64 bits (como Windows 95, XP, 7, 10 e 11). Em 1991, Linus Torvalds lançou o kernel <strong>Linux</strong>, impulsionando o software livre e os servidores.</p>
       </div>
       <div>
-        <h3>Computadores Pessoais e Sistemas Modernos (Anos 1980–Atual)</h3>
-        <p>Interfaces gráficas, sistemas móveis, virtualização, contêineres e computação em nuvem.</p>
+        <h3>Era Moderna, Mobilidade e Nuvem (Anos 2000–Atual)</h3>
+        <p>Sistemas operacionais passaram a integrar interfaces avançadas, dispositivos móveis (Android e iOS), virtualização, contêineres e infraestrutura em nuvem.</p>
       </div>
     </div>
   </section>
 
   <section id="comparativo" class="fundo">
-    <h2>Tabela Comparativa</h2>
+    <h2>Comparativo entre Sistemas Operacionais</h2>
+    <p>Análise comparativa dos principais sistemas para desktop: Windows, macOS e Linux.</p>
+
     <div class="tabela-container">
       <table>
         <thead>
           <tr>
-            <th>Sistema</th>
-            <th>Desenvolvedor</th>
-            <th>Tipo de Licença</th>
-            <th>Uso Principal</th>
+            <th>Critério</th>
+            <th>Windows</th>
+            <th>macOS</th>
+            <th>Linux</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Windows</td>
-            <td>Microsoft</td>
-            <td>Proprietária</td>
-            <td>Desktops e notebooks</td>
+            <td><strong>Interface</strong></td>
+            <td>Gráfica (GUI) com barra de tarefas, menu Iniciar e prompt/PowerShell</td>
+            <td>Gráfica (GUI) Aqua/Dock com terminal Unix integrado</td>
+            <td>Gráfica variada (GNOME, KDE, XFCE) e forte linha de comando</td>
           </tr>
           <tr>
-            <td>macOS</td>
-            <td>Apple</td>
-            <td>Proprietária</td>
-            <td>Computadores Mac</td>
+            <td><strong>Segurança</strong></td>
+            <td>Boas proteções nativas (Defender, UAC), mas alvo frequente de malwares</td>
+            <td>Arquitetura baseada em Unix, sandboxing e permissões rígidas</td>
+            <td>Modelo de permissões robusto e atualizações rápidas; menos visado em desktop</td>
           </tr>
           <tr>
-            <td>Linux</td>
-            <td>Comunidade / Kernel Linux</td>
-            <td>Código aberto (GPL)</td>
-            <td>Servidores, nuvem e desenvolvimento</td>
+            <td><strong>Preço</strong></td>
+            <td>Licença paga (frequentemente inclusa em notebooks/PCs)</td>
+            <td>Sem custo extra avulso, mas restrito ao hardware Apple</td>
+            <td>Gratuito na maioria das distribuições</td>
           </tr>
           <tr>
-            <td>Android</td>
-            <td>Google / Open Handset Alliance</td>
-            <td>Código aberto / Proprietário</td>
-            <td>Smartphones e tablets</td>
+            <td><strong>Facilidade de uso</strong></td>
+            <td>Alta familiaridade e instalação simples de programas</td>
+            <td>Muito intuitiva e consistente no ecossistema Apple</td>
+            <td>Fácil em distros amigáveis (Ubuntu/Mint), com curva maior em ajustes avançados</td>
           </tr>
           <tr>
-            <td>iOS</td>
-            <td>Apple</td>
-            <td>Proprietária</td>
-            <td>iPhones</td>
-          </tr>
-          <tr>
-            <td>Windows Server</td>
-            <td>Microsoft</td>
-            <td>Proprietária</td>
-            <td>Servidores e redes corporativas</td>
+            <td><strong>Código-fonte</strong></td>
+            <td>Fechado (proprietário)</td>
+            <td>Majoritariamente fechado (base Darwin tem partes abertas)</td>
+            <td>Aberto (especialmente o kernel sob licença GPL)</td>
           </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <section id="quiz">
+  <section id="especificos">
+    <h2>Destaques Específicos e Artigos</h2>
+    <p>Aprofundamento sobre sistemas marcantes e conceitos essenciais de funcionamento interno.</p>
+
+    <div class="cards-detalhe">
+      <article class="card-detalhe">
+        <h3>🐧 Linux e Distribuições</h3>
+        <p>O Linux é formado pelo kernel e por ferramentas de sistema que, reunidas em <strong>distribuições</strong> (como <strong>Ubuntu</strong>, <strong>Linux Mint</strong> e <strong>Fedora</strong>), atendem diferentes perfis de uso. O código aberto permite auditoria, personalização, estabilidade e redução de custos em servidores e desenvolvimento.</p>
+      </article>
+
+      <article class="card-detalhe">
+        <h3>🪟 Evolução do Windows</h3>
+        <p>Surgiu nos anos 1980 como ambiente gráfico para o MS-DOS e amadureceu com a linha NT (Windows XP, 7, 10 e 11), trazendo suporte a múltiplos núcleos, segurança aprimorada, recursos corporativos e integração com serviços modernos.</p>
+      </article>
+
+      <article class="card-detalhe">
+        <h3>🍎 Características do macOS</h3>
+        <p>Desenvolvido pela Apple para computadores Mac, combina base UNIX com interface refinada, gerenciamento de energia eficiente e forte integração com iPhone, iPad, iCloud e ferramentas criativas e de desenvolvimento.</p>
+      </article>
+
+      <article class="card-detalhe">
+        <h3>⚙️ Artigo: Kernel e Multitarefa</h3>
+        <p>O <strong>kernel</strong> media o acesso à CPU, memória e periféricos. Na <strong>multitarefa preemptiva</strong>, o escalonador alterna rapidamente processos na CPU dando a impressão de execução simultânea, mantendo o isolamento entre tarefas.</p>
+      </article>
+
+      <article class="card-detalhe">
+        <h3>💾 Artigo: Sistemas de Arquivos</h3>
+        <p>Definem como dados são nomeados, estruturados em diretórios, localizados no disco e protegidos por permissões (exemplos: NTFS, ext4, APFS), garantindo integridade mesmo após quedas de energia.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="quiz" class="fundo">
     <h2>Quiz: Sistemas Operacionais</h2>
     <p>Qual destes sistemas operacionais é conhecido por ser de código aberto?</p>
 
@@ -165,8 +249,20 @@
     <p id="resultado"></p>
   </section>
 
+  <section id="referencias">
+    <h2>Referências Bibliográficas e de Apoio</h2>
+    <ul class="lista-referencias">
+      <li>TANENBAUM, Andrew S.; BOS, Herbert. <em>Sistemas Operacionais Modernos</em>. Pearson.</li>
+      <li>SILBERSCHATZ, Abraham; GALVIN, Peter B.; GAGNE, Greg. <em>Fundamentos de Sistemas Operacionais</em>. LTC.</li>
+      <li>The Linux Kernel Archives. Disponível em: <a href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">kernel.org</a>.</li>
+      <li>Microsoft Learn / Documentação Windows & Windows Server. Disponível em: <a href="https://learn.microsoft.com/" target="_blank" rel="noopener noreferrer">learn.microsoft.com</a>.</li>
+      <li>Apple Support / macOS & iOS. Disponível em: <a href="https://support.apple.com/" target="_blank" rel="noopener noreferrer">support.apple.com</a>.</li>
+      <li>Pixabay (imagens) e Adobe Color (contraste e harmonia de cores). Disponíveis em: <a href="https://pixabay.com/pt/" target="_blank" rel="noopener noreferrer">pixabay.com</a> e <a href="https://color.adobe.com/br/create/color-contrast-analyzer" target="_blank" rel="noopener noreferrer">color.adobe.com</a>.</li>
+    </ul>
+  </section>
+
   <footer>
-    <p>Sistemas Operacionais — Prof. Celso | Links externos de apoio: <a href="https://pixabay.com/pt/" target="_blank" rel="noopener noreferrer">Pixabay</a> e <a href="https://color.adobe.com/br/create/color-contrast-analyzer" target="_blank" rel="noopener noreferrer">Adobe Color</a></p>
+    <p>Mundo dos Sistemas Operacionais — Projeto Web Acadêmico</p>
   </footer>
 
   <script src="script.js"></script>
