@@ -5,7 +5,6 @@
   scroll-behavior: smooth;
 }
 
-/* Paleta harmonizada: fundo claro #f8fafc / #eaf1f9 com textos escuros #152d4d / #263449 */
 body {
   font-family: Arial, sans-serif;
   color: #263449;
@@ -214,26 +213,6 @@ tr:nth-child(even) {
   background: #f0f5fa;
 }
 
-.lista-tags {
-  max-width: 820px;
-  margin: 0 auto;
-  padding-left: 24px;
-  text-align: left;
-}
-
-.lista-tags li {
-  margin-bottom: 12px;
-  line-height: 1.6;
-}
-
-code {
-  background: #e2e8f0;
-  color: #0f172a;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.9em;
-}
-
 #quiz {
   text-align: center;
 }
@@ -321,11 +300,6 @@ body.dark td {
 
 body.dark tr:nth-child(even) {
   background: #263449;
-}
-
-body.dark code {
-  background: #263449;
-  color: #93c5fd;
 }
 
 body.dark #quiz p {
