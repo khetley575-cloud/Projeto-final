@@ -127,7 +127,7 @@ nav a:hover {
 }
 
 section {
-  padding: 72px 8%;
+  padding: 76px 8%;
   scroll-margin-top: 82px;
 }
 
@@ -140,7 +140,7 @@ section h2 {
 
 section > p {
   max-width: 820px;
-  margin: 0 auto 32px;
+  margin: 0 auto 36px;
   text-align: center;
   color: #334155;
 }
@@ -149,38 +149,60 @@ section > p {
   background: #eaf1f9;
 }
 
+/* FUNÇÕES E COMPONENTES */
 .grid-duplo {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 24px;
-  max-width: 1050px;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 28px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
 .painel {
   background: #ffffff;
-  padding: 26px;
-  border-radius: 12px;
-  border-top: 4px solid #1688e8;
-  box-shadow: 0 4px 16px #152d4d10;
+  padding: 28px 30px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px #152d4d0e;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.painel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px #152d4d16;
 }
 
 .painel h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: #152d4d;
-  margin-bottom: 14px;
-  font-size: 20px;
+  background: #eff6ff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .lista-clean {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .lista-clean li {
-  padding-left: 14px;
-  border-left: 2px solid #93c5fd;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border-left: 3px solid #1688e8;
+  font-size: 15px;
+  color: #334155;
+}
+
+.lista-clean strong {
+  color: #152d4d;
 }
 
 .subsecoes-tipos {
@@ -193,7 +215,7 @@ section > p {
 .subgrupo {
   background: #ffffff;
   padding: 18px 20px;
-  border-radius: 10px;
+  border-radius: 12px;
   border-left: 4px solid #152d4d;
   box-shadow: 0 3px 10px #152d4d0d;
 }
@@ -218,7 +240,7 @@ section > p {
 .card {
   background: #ffffff;
   padding: 20px;
-  border-radius: 12px;
+  border-radius: 14px;
   box-shadow: 0 4px 15px #152d4d12;
   transition: transform 0.25s, box-shadow 0.25s;
   display: flex;
@@ -234,7 +256,7 @@ section > p {
   width: 100%;
   height: 150px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-bottom: 12px;
 }
 
@@ -270,7 +292,7 @@ section > p {
   text-decoration: none;
   font-weight: bold;
   font-size: 14px;
-  border-radius: 7px;
+  border-radius: 8px;
   text-align: center;
   transition: background 0.25s;
 }
@@ -290,7 +312,7 @@ section > p {
   margin-bottom: 22px;
   background: #ffffff;
   padding: 20px 22px;
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 3px 12px #152d4d0e;
 }
 
@@ -307,7 +329,7 @@ section > p {
 
 .tabela-container {
   overflow-x: auto;
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 4px 16px #152d4d12;
 }
 
@@ -336,29 +358,52 @@ tr:nth-child(even) {
   background: #f4f8fc;
 }
 
+/* DESTAQUES ESPECÍFICOS E ARTIGOS */
 .cards-detalhe {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
 .card-detalhe {
+  position: relative;
+  overflow: hidden;
   background: #ffffff;
-  padding: 22px;
-  border-radius: 12px;
+  padding: 26px;
+  border-radius: 16px;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 3px 12px #152d4d0c;
+  box-shadow: 0 6px 20px #152d4d0d;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card-detalhe::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #1688e8, #56b8ff);
+}
+
+.card-detalhe:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px #152d4d17;
 }
 
 .card-detalhe h3 {
   color: #152d4d;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   font-size: 18px;
+  line-height: 1.35;
 }
 
 .card-detalhe p {
   font-size: 15px;
   color: #334155;
+  line-height: 1.68;
 }
 
 #quiz {
@@ -425,15 +470,25 @@ button:hover {
   text-decoration: underline;
 }
 
-/* MODO ESCURO */
+/* MODO ESCURO COM FUNDO DE CÓDIGO */
 body.dark {
-  background: #0f172a;
+  background-color: #0b1120;
+  background-image:
+    radial-gradient(circle at 18% 12%, #1688e824 0%, transparent 42%),
+    radial-gradient(circle at 85% 45%, #38bdf817 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='170' viewBox='0 0 240 170'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.11' stroke-width='1.4' font-family='monospace'%3E%3Ctext x='18' y='34' font-size='15'%3E%7B %7D%3C/text%3E%3Ctext x='128' y='38' font-size='13'%3E010110%3C/text%3E%3Ctext x='36' y='92' font-size='14'%3E%3C/%3E%3C/text%3E%3Ctext x='132' y='98' font-size='13'%3Ekernel%3C/text%3E%3Ctext x='20' y='148' font-size='13'%3E>_ bash%3C/text%3E%3Ctext x='152' y='148' font-size='15'%3E%23!%3C/text%3E%3Cpath d='M92 22 L104 34 L92 46'/%3E%3Crect x='84' y='122' width='28' height='14' rx='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: auto, auto, 240px 170px;
   color: #e2e8f0;
 }
 
-body.dark section,
+body.dark section {
+  background: rgba(15, 23, 42, 0.78);
+  color: #e2e8f0;
+}
+
 body.dark section.fundo {
-  background: #0f172a;
+  background: rgba(19, 31, 54, 0.82);
   color: #e2e8f0;
 }
 
@@ -450,13 +505,27 @@ body.dark .subgrupo,
 body.dark .card,
 body.dark .timeline div,
 body.dark .card-detalhe {
-  background: #1e293b;
+  background: rgba(30, 41, 59, 0.94);
   color: #e2e8f0;
   border-color: #334155;
-  box-shadow: 0 4px 16px #00000038;
+  box-shadow: 0 8px 24px #00000040;
 }
 
-body.dark .painel h3,
+body.dark .painel h3 {
+  background: #172554;
+  color: #93c5fd;
+}
+
+body.dark .lista-clean li {
+  background: #131c2e;
+  border-left-color: #38bdf8;
+  color: #cbd5e1;
+}
+
+body.dark .lista-clean strong {
+  color: #f1f5f9;
+}
+
 body.dark .subgrupo h3,
 body.dark .card h3,
 body.dark .timeline h3,
@@ -487,7 +556,7 @@ body.dark .link-so:hover {
 }
 
 body.dark table {
-  background: #1e293b;
+  background: rgba(30, 41, 59, 0.95);
   color: #e2e8f0;
 }
 
