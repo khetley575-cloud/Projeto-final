@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mundo dos Sistemas Operacionais</title>
+  <title>Mundo dos Sistemas Operacionais — Prof. Celso</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,6 +12,9 @@
     <div><strong>Sistemas Operacionais</strong></div>
     <nav>
       <a href="#tipos">Principais SOs</a>
+      <a href="#linha-do-tempo">História</a>
+      <a href="#comparativo">Comparativo</a>
+      <a href="#tags-semestre">Tags do Semestre</a>
       <a href="#quiz">Quiz</a>
       <button type="button" id="tema">🌙 Modo escuro</button>
     </nav>
@@ -20,54 +23,151 @@
   <section class="hero">
     <div class="hero-content">
       <h1>Mundo dos <span>Sistemas Operacionais</span></h1>
-      <p>Conheça os principais sistemas operacionais utilizados em computadores, servidores e dispositivos móveis, e teste seus conhecimentos no quiz.</p>
+      <p>Atividade proposta pelo Prof. Celso: explore o funcionamento, a evolução e os principais tipos de sistemas operacionais.</p>
       <a href="#tipos" class="botao">Explorar Sistemas</a>
     </div>
   </section>
 
   <section id="tipos" class="fundo">
     <h2>Principais Sistemas Operacionais</h2>
+    <p>Confira alguns dos sistemas operacionais mais utilizados em computadores, servidores e dispositivos móveis.</p>
 
     <div class="cards">
       <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2016/11/19/14/00/code-1839406_1280.jpg" alt="Ambiente de trabalho em computador" width="320" height="160">
         <h3>🪟 Windows</h3>
-        <p>Sistema desenvolvido pela Microsoft.</p>
+        <p>Sistema desenvolvido pela Microsoft, muito presente em desktops e notebooks.</p>
         <a class="link-so" href="https://www.microsoft.com/pt-br/windows" target="_blank" rel="noopener noreferrer">Acessar Windows</a>
       </article>
 
       <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2015/05/31/10/55/man-791049_1280.jpg" alt="Notebook em mesa de trabalho" width="320" height="160">
         <h3>🍎 macOS</h3>
-        <p>Sistema operacional da Apple.</p>
+        <p>Sistema operacional da Apple voltado para computadores Mac.</p>
         <a class="link-so" href="https://www.apple.com/br/macos/" target="_blank" rel="noopener noreferrer">Acessar macOS</a>
       </article>
 
       <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2017/08/10/08/47/laptop-2620118_1280.jpg" alt="Terminal e código em laptop" width="320" height="160">
         <h3>🐧 Linux</h3>
-        <p>Sistema de código aberto.</p>
+        <p>Família de sistemas de código aberto amplamente usada em servidores e desenvolvimento.</p>
         <a class="link-so" href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">Acessar Linux</a>
       </article>
 
       <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2016/12/09/11/33/smartphone-1894723_1280.jpg" alt="Smartphone em uso" width="320" height="160">
         <h3>🤖 Android</h3>
-        <p>Sistema utilizado em smartphones.</p>
+        <p>Sistema baseado no kernel Linux, muito utilizado em smartphones e tablets.</p>
         <a class="link-so" href="https://www.android.com/intl/pt_br/" target="_blank" rel="noopener noreferrer">Acessar Android</a>
       </article>
 
       <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2014/08/05/10/27/iphone-410311_1280.jpg" alt="Dispositivo móvel iPhone" width="320" height="160">
         <h3>📱 iOS</h3>
-        <p>Sistema operacional dos iPhones.</p>
+        <p>Sistema operacional móvel da Apple desenvolvido para iPhones.</p>
         <a class="link-so" href="https://www.apple.com/br/ios/" target="_blank" rel="noopener noreferrer">Acessar iOS</a>
       </article>
 
       <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2018/05/08/08/44/artificial-intelligence-3382507_1280.jpg" alt="Infraestrutura e servidores de rede" width="320" height="160">
         <h3>🖥️ Windows Server</h3>
-        <p>Sistema voltado para servidores.</p>
+        <p>Edição da Microsoft voltada para servidores, redes empresariais e serviços em nuvem.</p>
         <a class="link-so" href="https://www.microsoft.com/pt-br/windows-server" target="_blank" rel="noopener noreferrer">Acessar Windows Server</a>
       </article>
     </div>
   </section>
 
-  <section id="quiz">
+  <section id="linha-do-tempo">
+    <h2>Evolução dos Sistemas Operacionais</h2>
+    <div class="timeline">
+      <div>
+        <h3>Geração 0 e 1 (Anos 1940–1950)</h3>
+        <p>Computadores operavam por painéis de chaves, cartões perfurados e execução manual sem sistema operacional estruturado.</p>
+      </div>
+      <div>
+        <h3>Sistemas em Lote / Batch (Anos 1950–1960)</h3>
+        <p>Agrupamento de tarefas em lotes para reduzir o tempo ocioso entre um programa e outro.</p>
+      </div>
+      <div>
+        <h3>Multiprogramação e Tempo Compartilhado (Anos 1960–1970)</h3>
+        <p>Vários processos na memória e divisão do tempo da CPU entre usuários, consolidando conceitos como o UNIX.</p>
+      </div>
+      <div>
+        <h3>Computadores Pessoais e Sistemas Modernos (Anos 1980–Atual)</h3>
+        <p>Interfaces gráficas, sistemas móveis, virtualização, contêineres e computação em nuvem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparativo" class="fundo">
+    <h2>Tabela Comparativa</h2>
+    <div class="tabela-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Sistema</th>
+            <th>Desenvolvedor</th>
+            <th>Tipo de Licença</th>
+            <th>Uso Principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Windows</td>
+            <td>Microsoft</td>
+            <td>Proprietária</td>
+            <td>Desktops e notebooks</td>
+          </tr>
+          <tr>
+            <td>macOS</td>
+            <td>Apple</td>
+            <td>Proprietária</td>
+            <td>Computadores Mac</td>
+          </tr>
+          <tr>
+            <td>Linux</td>
+            <td>Comunidade / Kernel Linux</td>
+            <td>Código aberto (GPL)</td>
+            <td>Servidores, nuvem e desenvolvimento</td>
+          </tr>
+          <tr>
+            <td>Android</td>
+            <td>Google / Open Handset Alliance</td>
+            <td>Código aberto / Proprietário</td>
+            <td>Smartphones e tablets</td>
+          </tr>
+          <tr>
+            <td>iOS</td>
+            <td>Apple</td>
+            <td>Proprietária</td>
+            <td>iPhones</td>
+          </tr>
+          <tr>
+            <td>Windows Server</td>
+            <td>Microsoft</td>
+            <td>Proprietária</td>
+            <td>Servidores e redes corporativas</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tags-semestre">
+    <h2>Tags HTML Utilizadas no Semestre</h2>
+    <p>Principais elementos estruturais, de conteúdo e de navegação aplicados neste projeto:</p>
+    <ul class="lista-tags">
+      <li><strong><header> e <nav>:</strong> cabeçalho fixo e barra de navegação com links internos.</li>
+      <li><strong><section> e <article>:</strong> divisão de seções temáticas e cartões independentes de conteúdo.</li>
+      <li><strong><h1> a <h3> e <p>:</strong> hierarquia de títulos e parágrafos de texto.</li>
+      <li><strong><a>:</strong> criação de links internos (âncoras como <code>#quiz</code>) e externos (com <code>target="_blank"</code>).</li>
+      <li><strong><img>:</strong> inserção de imagens com atributos de acessibilidade (<code>alt</code>) e dimensões.</li>
+      <li><strong><table>, <thead>, <tbody>, <tr>, <th> e <td>:</strong> organização de dados comparativos em linhas e colunas.</li>
+      <li><strong><ul>, <li>, <button> e <footer>:</strong> listas, botões interativos e rodapé da página.</li>
+    </ul>
+  </section>
+
+  <section id="quiz" class="fundo">
     <h2>Quiz: Sistemas Operacionais</h2>
     <p>Qual destes sistemas operacionais é conhecido por ser de código aberto?</p>
 
@@ -81,7 +181,7 @@
   </section>
 
   <footer>
-    <p>Mundo dos Sistemas Operacionais — Projeto Web</p>
+    <p>Sistemas Operacionais — Prof. Celso | Links externos de apoio: <a href="https://pixabay.com/pt/" target="_blank" rel="noopener noreferrer">Pixabay</a> e <a href="https://color.adobe.com/br/create/color-contrast-analyzer" target="_blank" rel="noopener noreferrer">Adobe Color</a></p>
   </footer>
 
   <script src="script.js"></script>
