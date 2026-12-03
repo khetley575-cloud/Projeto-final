@@ -1,771 +1,282 @@
-:root {
-  --bg-claro: #f8fafc;
-  --bg-secao-alt: #eaf1f9;
-  --texto-principal: #243247;
-  --azul-marinho: #101d35;
-  --azul-titulo: #152d4d;
-  --azul-destaque: #1688e8;
-  --azul-claro: #56b8ff;
-  --borda-suave: #e2e8f0;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: "Inter", Arial, sans-serif;
-  color: var(--texto-principal);
-  background: var(--bg-claro);
-  line-height: 1.7;
-  transition: background 0.35s ease, color 0.35s ease;
-  overflow-x: hidden;
-}
-
-section,
-footer {
-  position: relative;
-  z-index: 1;
-}
-
-/* Camada de ondas de CPU no modo escuro */
-#bg-ondas-cpu {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
-
-body.dark #bg-ondas-cpu {
-  opacity: 1;
-}
-
-.onda-cpu {
-  position: absolute;
-  left: -20%;
-  width: 140%;
-  height: 220px;
-  border-radius: 45%;
-  filter: blur(28px);
-  will-change: transform;
-  animation: pulsarOnda var(--duracao, 14s) ease-in-out var(--atraso, 0s) infinite alternate;
-}
-
-.onda-cpu.onda-1 {
-  top: 12%;
-  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.24), rgba(22, 136, 232, 0.06) 65%, transparent 80%);
-}
-
-.onda-cpu.onda-2 {
-  top: 46%;
-  height: 250px;
-  background: radial-gradient(ellipse at center, rgba(22, 136, 232, 0.25), rgba(56, 189, 248, 0.05) 65%, transparent 80%);
-}
-
-.onda-cpu.onda-3 {
-  top: 76%;
-  height: 200px;
-  background: radial-gradient(ellipse at center, rgba(125, 211, 252, 0.18), rgba(37, 99, 235, 0.06) 65%, transparent 80%);
-}
-
-@keyframes pulsarOnda {
-  0% {
-    transform: translate3d(-4%, -10px, 0) scaleY(0.92);
-  }
-  50% {
-    transform: translate3d(3%, 12px, 0) scaleY(1.08);
-  }
-  100% {
-    transform: translate3d(-2%, -14px, 0) scaleY(0.96);
-  }
-}
-
-header {
-  background: var(--azul-marinho);
-  color: #ffffff;
-  padding: 16px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  box-shadow: 0 2px 12px #09112033;
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: #e2e8f0;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  transition: color 0.25s;
-}
-
-nav a:hover {
-  color: var(--azul-claro);
-}
-
-.hero {
-  min-height: 510px;
-  display: flex;
-  align-items: center;
-  padding: 78px 9%;
-  color: #ffffff;
-  background: linear-gradient(95deg, #101d35f2 0%, #162b4acc 55%, #101d35ba 100%),
-    url("https://cdn.pixabay.com/photo/2016/11/19/14/00/code-1839406_1280.jpg") center/cover;
-}
-
-.hero-content {
-  max-width: 720px;
-}
-
-.badge {
-  display: inline-block;
-  background: #1688e82b;
-  border: 1px solid #56b8ff88;
-  color: #93d5ff;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.hero h1 {
-  font-size: clamp(32px, 5.5vw, 54px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.hero h1 span {
-  color: var(--azul-claro);
-}
-
-.hero p {
-  margin: 22px 0 30px;
-  font-size: 18px;
-  color: #eef4fb;
-}
-
-.hero-acoes {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.botao,
-.botao-secundario {
-  display: inline-block;
-  padding: 13px 24px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 15px;
-  transition: transform 0.2s ease, background 0.25s, color 0.25s, border-color 0.25s;
-}
-
-.botao:hover,
-.botao-secundario:hover {
-  transform: translateY(-2px);
-}
-
-.botao {
-  background: var(--azul-destaque);
-  color: #ffffff;
-}
-
-.botao:hover {
-  background: #1065b5;
-}
-
-.botao-secundario {
-  background: transparent;
-  color: #ffffff;
-  border: 1.5px solid #93c5fd;
-}
-
-.botao-secundario:hover {
-  background: #ffffff18;
-  border-color: #ffffff;
-}
-
-section {
-  padding: 78px 8%;
-  scroll-margin-top: 82px;
-}
-
-section h2 {
-  position: relative;
-  text-align: center;
-  margin-bottom: 24px;
-  padding-bottom: 12px;
-  font-size: clamp(25px, 3.5vw, 32px);
-  color: var(--azul-titulo);
-}
-
-section h2::after {
-  content: "";
-  display: block;
-  width: 64px;
-  height: 4px;
-  margin: 10px auto 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--azul-destaque), var(--azul-claro));
-}
-
-section > p {
-  max-width: 820px;
-  margin: 0 auto 38px;
-  text-align: center;
-  color: #334155;
-}
-
-.fundo {
-  background: var(--bg-secao-alt);
-}
-
-/* FUNÇÕES E COMPONENTES */
-.grid-duplo {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 28px;
-  max-width: 1080px;
-  margin: 0 auto;
-}
-
-.painel {
-  background: #ffffff;
-  padding: 28px 30px;
-  border-radius: 16px;
-  border: 1px solid var(--borda-suave);
-  box-shadow: 0 8px 24px #152d4d0e;
-  transition: transform 0.25s, box-shadow 0.25s;
-}
-
-.painel:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px #152d4d16;
-}
-
-.painel h3 {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--azul-titulo);
-  background: #eff6ff;
-  padding: 6px 14px;
-  border-radius: 999px;
-  margin-bottom: 20px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.lista-clean {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.lista-clean li {
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: var(--bg-claro);
-  border-left: 3px solid var(--azul-destaque);
-  font-size: 15px;
-  color: #334155;
-}
-
-.lista-clean strong {
-  color: var(--azul-titulo);
-}
-
-.subsecoes-tipos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  margin-bottom: 28px;
-}
-
-.subgrupo {
-  background: #ffffff;
-  padding: 18px 20px;
-  border-radius: 12px;
-  border-left: 4px solid var(--azul-titulo);
-  box-shadow: 0 3px 10px #152d4d0d;
-}
-
-.subgrupo h3 {
-  color: var(--azul-titulo);
-  font-size: 17px;
-  margin-bottom: 6px;
-}
-
-.subgrupo p {
-  font-size: 14px;
-  color: #475569;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 22px;
-}
-
-.card {
-  background: #ffffff;
-  padding: 20px;
-  border-radius: 14px;
-  box-shadow: 0 4px 15px #152d4d12;
-  transition: transform 0.25s, box-shadow 0.25s;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 24px #152d4d1c;
-}
-
-.card img {
-  width: 100%;
-  height: 155px;
-  object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 12px;
-  transition: transform 0.35s ease;
-}
-
-.card:hover img {
-  transform: scale(1.03);
-}
-
-.categoria-tag {
-  align-self: flex-start;
-  font-size: 12px;
-  font-weight: bold;
-  color: #1065b5;
-  background: #e6f2fc;
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-
-.card h3 {
-  color: var(--azul-titulo);
-  margin-bottom: 8px;
-  font-size: 19px;
-}
-
-.card p {
-  margin-bottom: 18px;
-  font-size: 15px;
-  color: #334155;
-}
-
-.link-so {
-  display: inline-block;
-  margin-top: auto;
-  padding: 10px 14px;
-  background: var(--azul-titulo);
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 14px;
-  border-radius: 8px;
-  text-align: center;
-  transition: background 0.25s;
-}
-
-.link-so:hover {
-  background: var(--azul-destaque);
-}
-
-/* HISTÓRIA DOS SISTEMAS OPERACIONAIS */
-.timeline {
-  position: relative;
-  max-width: 840px;
-  margin: 0 auto;
-  padding-left: 34px;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: 9px;
-  width: 3px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--azul-destaque), var(--azul-claro));
-}
-
-.timeline div {
-  position: relative;
-  margin-bottom: 22px;
-  background: #ffffff;
-  padding: 22px 24px;
-  border-radius: 14px;
-  border: 1px solid var(--borda-suave);
-  box-shadow: 0 6px 18px #152d4d0d;
-  transition: transform 0.25s, box-shadow 0.25s;
-}
-
-.timeline div::before {
-  content: "";
-  position: absolute;
-  top: 26px;
-  left: -31px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--azul-destaque);
-  border: 3px solid var(--bg-claro);
-  box-shadow: 0 0 0 2px var(--azul-destaque);
-}
-
-.timeline div:hover {
-  transform: translateX(4px);
-  box-shadow: 0 10px 24px #152d4d16;
-}
-
-.periodo-tag {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  color: #1065b5;
-  background: #e6f2fc;
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-
-.timeline h3 {
-  color: var(--azul-titulo);
-  margin-bottom: 8px;
-  font-size: 18px;
-}
-
-.timeline p {
-  color: #334155;
-  font-size: 15px;
-  line-height: 1.65;
-}
-
-.tabela-container {
-  overflow-x: auto;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px #152d4d12;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #ffffff;
-  min-width: 640px;
-}
-
-th,
-td {
-  border: 1px solid #dbe4ef;
-  padding: 14px 16px;
-  text-align: left;
-  font-size: 14px;
-  transition: background 0.2s ease;
-}
-
-th {
-  background: var(--azul-titulo);
-  color: #ffffff;
-  font-weight: bold;
-}
-
-tr:nth-child(even) {
-  background: #f4f8fc;
-}
-
-tbody tr:hover td {
-  background: #e8f2fd;
-}
-
-/* DESTAQUES ESPECÍFICOS E ARTIGOS */
-.cards-detalhe {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 24px;
-  max-width: 1120px;
-  margin: 0 auto;
-}
-
-.card-detalhe {
-  position: relative;
-  overflow: hidden;
-  background: #ffffff;
-  padding: 26px;
-  border-radius: 16px;
-  border: 1px solid var(--borda-suave);
-  box-shadow: 0 6px 20px #152d4d0d;
-  transition: transform 0.25s, box-shadow 0.25s;
-}
-
-.card-detalhe::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--azul-destaque), var(--azul-claro));
-}
-
-.card-detalhe:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 26px #152d4d17;
-}
-
-.card-detalhe h3 {
-  color: var(--azul-titulo);
-  margin-bottom: 12px;
-  font-size: 18px;
-  line-height: 1.35;
-}
-
-.card-detalhe p {
-  font-size: 15px;
-  color: #334155;
-  line-height: 1.68;
-}
-
-#quiz {
-  text-align: center;
-}
-
-.opcoes-quiz {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-#resultado {
-  margin-top: 18px;
-  font-weight: bold;
-  font-size: 18px;
-}
-
-button {
-  border: none;
-  background: var(--azul-destaque);
-  color: #ffffff;
-  padding: 11px 20px;
-  border-radius: 7px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  transition: transform 0.15s ease, background 0.25s;
-}
-
-button:hover {
-  background: #1065b5;
-  transform: translateY(-1px);
-}
-
-#tema {
-  background: #1e3557;
-  color: #ffffff;
-  padding: 8px 14px;
-  border: 1px solid #3b5985;
-}
-
-#tema:hover {
-  background: var(--azul-destaque);
-  border-color: var(--azul-destaque);
-}
-
-.lista-referencias {
-  max-width: 820px;
-  margin: 0 auto;
-  padding-left: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.lista-referencias a {
-  color: #1065b5;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.lista-referencias a:hover {
-  text-decoration: underline;
-}
-
-/* MODO ESCURO LIMPO COM ONDAS DE CPU */
-body.dark {
-  background-color: #070d1a;
-  color: #e2e8f0;
-}
-
-body.dark section {
-  background: rgba(15, 23, 42, 0.72);
-  color: #e2e8f0;
-}
-
-body.dark section.fundo {
-  background: rgba(17, 29, 51, 0.78);
-  color: #e2e8f0;
-}
-
-body.dark section > p {
-  color: #cbd5e1;
-}
-
-body.dark section h2 {
-  color: #7dd3fc;
-}
-
-body.dark .painel,
-body.dark .subgrupo,
-body.dark .card,
-body.dark .timeline div,
-body.dark .card-detalhe {
-  background: rgba(30, 41, 59, 0.92);
-  color: #e2e8f0;
-  border-color: #334155;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
-}
-
-body.dark .timeline div::before {
-  border-color: #0f172a;
-}
-
-body.dark .periodo-tag {
-  background: #172554;
-  color: #7dd3fc;
-}
-
-body.dark .painel h3 {
-  background: #172554;
-  color: #93c5fd;
-}
-
-body.dark .lista-clean li {
-  background: #131c2e;
-  border-left-color: #38bdf8;
-  color: #cbd5e1;
-}
-
-body.dark .lista-clean strong {
-  color: #f1f5f9;
-}
-
-body.dark .subgrupo h3,
-body.dark .card h3,
-body.dark .timeline h3,
-body.dark .card-detalhe h3 {
-  color: #93c5fd;
-}
-
-body.dark .subgrupo p,
-body.dark .card p,
-body.dark .timeline p,
-body.dark .card-detalhe p {
-  color: #cbd5e1;
-}
-
-body.dark .categoria-tag {
-  background: #172554;
-  color: #93c5fd;
-}
-
-body.dark .link-so {
-  background: #2563eb;
-  color: #ffffff;
-}
-
-body.dark .link-so:hover {
-  background: #38bdf8;
-  color: #0f172a;
-}
-
-body.dark table {
-  background: rgba(30, 41, 59, 0.95);
-  color: #e2e8f0;
-}
-
-body.dark th {
-  background: #172554;
-  color: #ffffff;
-}
-
-body.dark th,
-body.dark td {
-  border-color: #334155;
-}
-
-body.dark tr:nth-child(even) {
-  background: #243247;
-}
-
-body.dark tbody tr:hover td {
-  background: #1e3a5f;
-}
-
-body.dark .lista-referencias a {
-  color: #7dd3fc;
-}
-
-footer {
-  background: var(--azul-marinho);
-  color: #e2e8f0;
-  text-align: center;
-  padding: 26px 7%;
-  font-size: 14px;
-}
-
-@media (max-width: 720px) {
-  header {
-    justify-content: center;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 10px 14px;
-  }
-
-  .hero {
-    min-height: 430px;
-    padding: 55px 6%;
-  }
-
-  section {
-    padding: 55px 6%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    scroll-behavior: auto;
-  }
-
-  .onda-cpu {
-    animation: none;
-  }
-}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mundo dos Sistemas Operacionais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bg-ondas-cpu" aria-hidden="true">
+    <div class="onda-cpu onda-1"></div>
+    <div class="onda-cpu onda-2"></div>
+    <div class="onda-cpu onda-3"></div>
+  </div>
+
+  <header>
+    <div><strong>Sistemas Operacionais</strong></div>
+    <nav aria-label="Navegação principal">
+      <a href="#o-que-e">O que é SO</a>
+      <a href="#tipos">Tipos e Destaques</a>
+      <a href="#linha-do-tempo">História</a>
+      <a href="#comparativo">Comparativo</a>
+      <a href="#especificos">Aprofundamento</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#referencias">Referências</a>
+      <button type="button" id="tema" aria-pressed="false">🌙 Modo escuro</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Projeto Acadêmico • Sistemas Operacionais</span>
+      <h1>Mundo dos <span>Sistemas Operacionais</span></h1>
+      <p>Bem-vindo! Este portal reúne conceitos fundamentais, tipos de sistemas, evolução histórica, comparativos e aprofundamentos para facilitar o estudo de Sistemas Operacionais.</p>
+      <div class="hero-acoes">
+        <a href="#o-que-e" class="botao">Começar Leitura</a>
+        <a href="#tipos" class="botao-secundario">Ver Sistemas</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="o-que-e">
+    <h2>O que são Sistemas Operacionais?</h2>
+    <p>Um <strong>Sistema Operacional (SO)</strong> é o software principal que atua como intermediário entre o <strong>hardware</strong> (processador, memória, disco, periféricos) e os <strong>programas/usuários</strong>, coordenando o uso dos recursos de forma segura e organizada.</p>
+
+    <div class="grid-duplo">
+      <article class="painel">
+        <h3>Funções Essenciais</h3>
+        <ul class="lista-clean">
+          <li><strong>Gerenciamento de processos:</strong> cria, agenda e encerra tarefas em execução na CPU.</li>
+          <li><strong>Gerenciamento de memória:</strong> aloca e libera espaço na memória RAM entre os programas.</li>
+          <li><strong>Gerenciamento de arquivos:</strong> organiza pastas, permissões e leitura/escrita no armazenamento.</li>
+          <li><strong>Gerenciamento de E/S:</strong> controla dispositivos de entrada e saída via drivers.</li>
+        </ul>
+      </article>
+
+      <article class="painel">
+        <h3>Componentes Principais</h3>
+        <ul class="lista-clean">
+          <li><strong>Kernel (Núcleo):</strong> parte central que conversa diretamente com o hardware, gerencia processos, memória e chamadas de sistema.</li>
+          <li><strong>Interface do Usuário:</strong> camada por onde o usuário interage, seja por interface gráfica (GUI) ou linha de comando (CLI/Shell).</li>
+          <li><strong>Bibliotecas e Serviços do Sistema:</strong> utilitários e APIs que permitem aos aplicativos rodar com estabilidade.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="tipos" class="fundo">
+    <h2>Tipos e Destaques de Sistemas Operacionais</h2>
+    <p>Conheça os principais sistemas agrupados por categoria de uso, com links oficiais para consulta.</p>
+
+    <div class="subsecoes-tipos">
+      <div class="subgrupo">
+        <h3>💻 Sistemas para Desktop</h3>
+        <p>Voltados para computadores pessoais, estações de trabalho e notebooks.</p>
+      </div>
+      <div class="subgrupo">
+        <h3>📱 Sistemas para Dispositivos Móveis</h3>
+        <p>Otimizados para telas sensíveis ao toque, bateria e conectividade em smartphones e tablets.</p>
+      </div>
+      <div class="subgrupo">
+        <h3>🖥️ Sistemas para Servidores</h3>
+        <p>Projetados para alta disponibilidade, rede, virtualização, serviços corporativos e nuvem.</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2016/11/19/14/00/code-1839406_1280.jpg" alt="Ambiente de trabalho em computador" width="320" height="160">
+        <span class="categoria-tag">Desktop</span>
+        <h3>🪟 Windows</h3>
+        <p>Desenvolvido pela Microsoft, possui ampla compatibilidade de softwares e jogos para PCs.</p>
+        <a class="link-so" href="https://www.microsoft.com/pt-br/windows" target="_blank" rel="noopener noreferrer">Site oficial do Windows</a>
+      </article>
+
+      <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2015/05/31/10/55/man-791049_1280.jpg" alt="Notebook em mesa de trabalho" width="320" height="160">
+        <span class="categoria-tag">Desktop</span>
+        <h3>🍎 macOS</h3>
+        <p>Sistema da Apple exclusivo para computadores Mac, baseado em arquitetura UNIX e foco em integração.</p>
+        <a class="link-so" href="https://www.apple.com/br/macos/" target="_blank" rel="noopener noreferrer">Site oficial do macOS</a>
+      </article>
+
+      <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2017/08/10/08/47/laptop-2620118_1280.jpg" alt="Terminal e código em laptop" width="320" height="160">
+        <span class="categoria-tag">Desktop & Servidor</span>
+        <h3>🐧 Linux</h3>
+        <p>Sistema de código aberto baseado no kernel Linux, presente em desktops, servidores e supercomputadores.</p>
+        <a class="link-so" href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">Portal do Kernel Linux</a>
+      </article>
+
+      <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2016/12/09/11/33/smartphone-1894723_1280.jpg" alt="Smartphone em uso" width="320" height="160">
+        <span class="categoria-tag">Dispositivos Móveis</span>
+        <h3>🤖 Android</h3>
+        <p>Baseado no kernel Linux, é amplamente utilizado em smartphones, tablets e sistemas embarcados.</p>
+        <a class="link-so" href="https://www.android.com/intl/pt_br/" target="_blank" rel="noopener noreferrer">Site oficial do Android</a>
+      </article>
+
+      <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2014/08/05/10/27/iphone-410311_1280.jpg" alt="Dispositivo móvel iPhone" width="320" height="160">
+        <span class="categoria-tag">Dispositivos Móveis</span>
+        <h3>📱 iOS</h3>
+        <p>Sistema móvel da Apple para iPhones, conhecido pela fluidez, atualizações unificadas e segurança.</p>
+        <a class="link-so" href="https://www.apple.com/br/ios/" target="_blank" rel="noopener noreferrer">Site oficial do iOS</a>
+      </article>
+
+      <article class="card">
+        <img src="https://cdn.pixabay.com/photo/2018/05/08/08/44/artificial-intelligence-3382507_1280.jpg" alt="Infraestrutura e servidores de rede" width="320" height="160">
+        <span class="categoria-tag">Servidores</span>
+        <h3>🖥️ Windows Server</h3>
+        <p>Edição da Microsoft voltada para servidores, Active Directory, redes empresariais e serviços em nuvem.</p>
+        <a class="link-so" href="https://www.microsoft.com/pt-br/windows-server" target="_blank" rel="noopener noreferrer">Site do Windows Server</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="linha-do-tempo">
+    <h2>História dos Sistemas Operacionais</h2>
+    <p>Dos primeiros computadores sem sistema operacional até os ambientes modernos, passando por clássicos marcantes.</p>
+
+    <div class="timeline">
+      <div>
+        <span class="periodo-tag">1940–1960</span>
+        <h3>Primórdios e Sistemas em Lote</h3>
+        <p>No início, programas eram carregados manualmente por painéis ou cartões perfurados. Com os monitores residentes e sistemas <em>batch</em> (em lote), jobs passaram a ser executados em sequência com menos desperdício de tempo.</p>
+      </div>
+      <div>
+        <span class="periodo-tag">1960–1980</span>
+        <h3>Multiprogramação, UNIX e MS-DOS</h3>
+        <p>Surgiram a multiprogramação e o tempo compartilhado, impulsionando o <strong>UNIX</strong>. Nos anos 1980, o <strong>MS-DOS</strong> ganhou destaque nos microcomputadores IBM PC com interface em linha de comando.</p>
+      </div>
+      <div>
+        <span class="periodo-tag">1980–2000</span>
+        <h3>Evolução do Windows e do Linux</h3>
+        <p>O <strong>Windows</strong> evoluiu de uma interface gráfica sobre o MS-DOS para arquiteturas de 32 e 64 bits (como Windows 95, XP, 7, 10 e 11). Em 1991, Linus Torvalds lançou o kernel <strong>Linux</strong>, impulsionando o software livre e os servidores.</p>
+      </div>
+      <div>
+        <span class="periodo-tag">2000–Atual</span>
+        <h3>Era Moderna, Mobilidade e Nuvem</h3>
+        <p>Sistemas operacionais passaram a integrar interfaces avançadas, dispositivos móveis (Android e iOS), virtualização, contêineres e infraestrutura em nuvem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparativo" class="fundo">
+    <h2>Comparativo entre Sistemas Operacionais</h2>
+    <p>Análise comparativa dos principais sistemas para desktop: Windows, macOS e Linux.</p>
+
+    <div class="tabela-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Critério</th>
+            <th>Windows</th>
+            <th>macOS</th>
+            <th>Linux</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Interface</strong></td>
+            <td>Gráfica (GUI) com barra de tarefas, menu Iniciar e prompt/PowerShell</td>
+            <td>Gráfica (GUI) Aqua/Dock com terminal Unix integrado</td>
+            <td>Gráfica variada (GNOME, KDE, XFCE) e forte linha de comando</td>
+          </tr>
+          <tr>
+            <td><strong>Segurança</strong></td>
+            <td>Boas proteções nativas (Defender, UAC), mas alvo frequente de malwares</td>
+            <td>Arquitetura baseada em Unix, sandboxing e permissões rígidas</td>
+            <td>Modelo de permissões robusto e atualizações rápidas; menos visado em desktop</td>
+          </tr>
+          <tr>
+            <td><strong>Preço</strong></td>
+            <td>Licença paga (frequentemente inclusa em notebooks/PCs)</td>
+            <td>Sem custo extra avulso, mas restrito ao hardware Apple</td>
+            <td>Gratuito na maioria das distribuições</td>
+          </tr>
+          <tr>
+            <td><strong>Facilidade de uso</strong></td>
+            <td>Alta familiaridade e instalação simples de programas</td>
+            <td>Muito intuitiva e consistente no ecossistema Apple</td>
+            <td>Fácil em distros amigáveis (Ubuntu/Mint), com curva maior em ajustes avançados</td>
+          </tr>
+          <tr>
+            <td><strong>Código-fonte</strong></td>
+            <td>Fechado (proprietário)</td>
+            <td>Majoritariamente fechado (base Darwin tem partes abertas)</td>
+            <td>Aberto (especialmente o kernel sob licença GPL)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="especificos">
+    <h2>Destaques Específicos e Artigos</h2>
+    <p>Aprofundamento sobre sistemas marcantes e conceitos essenciais de funcionamento interno.</p>
+
+    <div class="cards-detalhe">
+      <article class="card-detalhe">
+        <h3>🐧 Linux e Distribuições</h3>
+        <p>O Linux é formado pelo kernel e por ferramentas de sistema que, reunidas em <strong>distribuições</strong> (como <strong>Ubuntu</strong>, <strong>Linux Mint</strong> e <strong>Fedora</strong>), atendem diferentes perfis de uso. O código aberto permite auditoria, personalização, estabilidade e redução de custos em servidores e desenvolvimento.</p>
+      </article>
+
+      <article class="card-detalhe">
+        <h3>🪟 Evolução do Windows</h3>
+        <p>Surgiu nos anos 1980 como ambiente gráfico para o MS-DOS e amadureceu com a linha NT (Windows XP, 7, 10 e 11), trazendo suporte a múltiplos núcleos, segurança aprimorada, recursos corporativos e integração com serviços modernos.</p>
+      </article>
+
+      <article class="card-detalhe">
+        <h3>🍎 Características do macOS</h3>
+        <p>Desenvolvido pela Apple para computadores Mac, combina base UNIX com interface refinada, gerenciamento de energia eficiente e forte integração com iPhone, iPad, iCloud e ferramentas criativas e de desenvolvimento.</p>
+      </article>
+
+      <article class="card-detalhe">
+        <h3>⚙️ Artigo: Kernel e Multitarefa</h3>
+        <p>O <strong>kernel</strong> media o acesso à CPU, memória e periféricos. Na <strong>multitarefa preemptiva</strong>, o escalonador alterna rapidamente processos na CPU dando a impressão de execução simultânea, mantendo o isolamento entre tarefas.</p>
+      </article>
+
+      <article class="card-detalhe">
+        <h3>💾 Artigo: Sistemas de Arquivos</h3>
+        <p>Definem como dados são nomeados, estruturados em diretórios, localizados no disco e protegidos por permissões (exemplos: NTFS, ext4, APFS), garantindo integridade mesmo após quedas de energia.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Quiz: Sistemas Operacionais</h2>
+    <p>Qual destes sistemas operacionais é conhecido por ser de código aberto?</p>
+
+    <div class="opcoes-quiz">
+      <button type="button">Windows</button>
+      <button type="button">Linux</button>
+      <button type="button">iOS</button>
+    </div>
+
+    <p id="resultado"></p>
+  </section>
+
+  <section id="referencias" class="fundo">
+    <h2>Referências Bibliográficas e de Apoio</h2>
+    <ul class="lista-referencias">
+      <li>TANENBAUM, Andrew S.; BOS, Herbert. <em>Sistemas Operacionais Modernos</em>. Pearson.</li>
+      <li>SILBERSCHATZ, Abraham; GALVIN, Peter B.; GAGNE, Greg. <em>Fundamentos de Sistemas Operacionais</em>. LTC.</li>
+      <li>The Linux Kernel Archives. Disponível em: <a href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">kernel.org</a>.</li>
+      <li>Microsoft Learn / Documentação Windows & Windows Server. Disponível em: <a href="https://learn.microsoft.com/" target="_blank" rel="noopener noreferrer">learn.microsoft.com</a>.</li>
+      <li>Apple Support / macOS & iOS. Disponível em: <a href="https://support.apple.com/" target="_blank" rel="noopener noreferrer">support.apple.com</a>.</li>
+      <li>Pixabay (imagens) e Adobe Color (contraste e harmonia de cores). Disponíveis em: <a href="https://pixabay.com/pt/" target="_blank" rel="noopener noreferrer">pixabay.com</a> e <a href="https://color.adobe.com/br/create/color-contrast-analyzer" target="_blank" rel="noopener noreferrer">color.adobe.com</a>.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Mundo dos Sistemas Operacionais — Projeto Web Acadêmico</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
