@@ -71,21 +71,21 @@
     <div class="subsecoes-tipos">
       <div class="subgrupo">
         <h3>💻 Sistemas para Desktop</h3>
-        <p>Voltados para computadores pessoais, estações de trabalho e notebooks.</p>
+        <p>Voltados para computadores pessoais, estações de trabalho e notebooks: Windows, macOS e as diversas distribuições Linux.</p>
       </div>
       <div class="subgrupo">
-        <h3>📱 Sistemas para Dispositivos Móveis</h3>
-        <p>Otimizados para telas sensíveis ao toque, bateria e conectividade em smartphones e tablets.</p>
+        <h3>📱 Sistemas para Dispositivos Móveis e Embarcados</h3>
+        <p>Otimizados para telas sensíveis ao toque, bateria e conectividade em smartphones e tablets (Android e iOS). Também existem os <strong>sistemas embarcados</strong>, que rodam dentro de equipamentos como smart TVs, roteadores, carros, relógios inteligentes e eletrodomésticos (muitos deles baseados em Linux ou em sistemas de tempo real).</p>
       </div>
       <div class="subgrupo">
         <h3>🖥️ Sistemas para Servidores</h3>
-        <p>Projetados para alta disponibilidade, rede, virtualização, serviços corporativos e nuvem.</p>
+        <p>Projetados para alta disponibilidade, rede, virtualização, serviços corporativos e nuvem. O <strong>Linux</strong> é o mais usado nesse cenário, seguido do <strong>Windows Server</strong>.</p>
       </div>
     </div>
 
     <div class="cards">
       <article class="card">
-        <img src="https://cdn.pixabay.com/photo/2016/11/19/14/00/code-1839406_1280.jpg" alt="Ambiente de trabalho em computador" width="320" height="160">
+        <div class="card-banner banner-windows" aria-hidden="true">🪟</div>
         <span class="categoria-tag">Desktop</span>
         <h3>🪟 Windows</h3>
         <p>Desenvolvido pela Microsoft, possui ampla compatibilidade de softwares e jogos para PCs.</p>
@@ -93,7 +93,7 @@
       </article>
 
       <article class="card">
-        <img src="https://cdn.pixabay.com/photo/2015/05/31/10/55/man-791049_1280.jpg" alt="Notebook em mesa de trabalho" width="320" height="160">
+        <div class="card-banner banner-macos" aria-hidden="true">🍎</div>
         <span class="categoria-tag">Desktop</span>
         <h3>🍎 macOS</h3>
         <p>Sistema da Apple exclusivo para computadores Mac, baseado em arquitetura UNIX e foco em integração.</p>
@@ -101,23 +101,23 @@
       </article>
 
       <article class="card">
-        <img src="https://cdn.pixabay.com/photo/2017/08/10/08/47/laptop-2620118_1280.jpg" alt="Terminal e código em laptop" width="320" height="160">
-        <span class="categoria-tag">Desktop & Servidor</span>
+        <div class="card-banner banner-linux" aria-hidden="true">🐧</div>
+        <span class="categoria-tag">Desktop &amp; Servidor</span>
         <h3>🐧 Linux</h3>
-        <p>Sistema de código aberto baseado no kernel Linux, presente em desktops, servidores e supercomputadores.</p>
+        <p>Sistema de código aberto baseado no kernel Linux, presente em desktops, supercomputadores e, principalmente, na maioria dos servidores.</p>
         <a class="link-so" href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">Portal do Kernel Linux</a>
       </article>
 
       <article class="card">
-        <img src="https://cdn.pixabay.com/photo/2016/12/09/11/33/smartphone-1894723_1280.jpg" alt="Smartphone em uso" width="320" height="160">
+        <div class="card-banner banner-android" aria-hidden="true">🤖</div>
         <span class="categoria-tag">Dispositivos Móveis</span>
         <h3>🤖 Android</h3>
-        <p>Baseado no kernel Linux, é amplamente utilizado em smartphones, tablets e sistemas embarcados.</p>
+        <p>Baseado no kernel Linux, é amplamente utilizado em smartphones, tablets, TVs e outros sistemas embarcados.</p>
         <a class="link-so" href="https://www.android.com/intl/pt_br/" target="_blank" rel="noopener noreferrer">Site oficial do Android</a>
       </article>
 
       <article class="card">
-        <img src="https://cdn.pixabay.com/photo/2014/08/05/10/27/iphone-410311_1280.jpg" alt="Dispositivo móvel iPhone" width="320" height="160">
+        <div class="card-banner banner-ios" aria-hidden="true">📱</div>
         <span class="categoria-tag">Dispositivos Móveis</span>
         <h3>📱 iOS</h3>
         <p>Sistema móvel da Apple para iPhones, conhecido pela fluidez, atualizações unificadas e segurança.</p>
@@ -125,7 +125,7 @@
       </article>
 
       <article class="card">
-        <img src="https://cdn.pixabay.com/photo/2018/05/08/08/44/artificial-intelligence-3382507_1280.jpg" alt="Infraestrutura e servidores de rede" width="320" height="160">
+        <div class="card-banner banner-server" aria-hidden="true">🖥️</div>
         <span class="categoria-tag">Servidores</span>
         <h3>🖥️ Windows Server</h3>
         <p>Edição da Microsoft voltada para servidores, Active Directory, redes empresariais e serviços em nuvem.</p>
@@ -147,12 +147,12 @@
       <div>
         <span class="periodo-tag">1960–1980</span>
         <h3>Multiprogramação, UNIX e MS-DOS</h3>
-        <p>Surgiram a multiprogramação e o tempo compartilhado, impulsionando o <strong>UNIX</strong>. Nos anos 1980, o <strong>MS-DOS</strong> ganhou destaque nos microcomputadores IBM PC com interface em linha de comando.</p>
+        <p>Surgiram a multiprogramação e o tempo compartilhado, impulsionando o <strong>UNIX</strong>. Em 1981, o <strong>MS-DOS</strong> ganhou destaque nos microcomputadores IBM PC com interface em linha de comando.</p>
       </div>
       <div>
         <span class="periodo-tag">1980–2000</span>
         <h3>Evolução do Windows e do Linux</h3>
-        <p>O <strong>Windows</strong> evoluiu de uma interface gráfica sobre o MS-DOS para arquiteturas de 32 e 64 bits (como Windows 95, XP, 7, 10 e 11). Em 1991, Linus Torvalds lançou o kernel <strong>Linux</strong>, impulsionando o software livre e os servidores.</p>
+        <p>O <strong>Windows</strong> evoluiu de uma interface gráfica sobre o MS-DOS (Windows 1.0, em 1985) para sistemas de 32 bits como o Windows 95 e o Windows NT. Em 1991, Linus Torvalds lançou o kernel <strong>Linux</strong>, impulsionando o software livre e os servidores.</p>
       </div>
       <div>
         <span class="periodo-tag">2000–Atual</span>
@@ -217,14 +217,52 @@
     <p>Aprofundamento sobre sistemas marcantes e conceitos essenciais de funcionamento interno.</p>
 
     <div class="cards-detalhe">
-      <article class="card-detalhe">
-        <h3>🐧 Linux e Distribuições</h3>
-        <p>O Linux é formado pelo kernel e por ferramentas de sistema que, reunidas em <strong>distribuições</strong> (como <strong>Ubuntu</strong>, <strong>Linux Mint</strong> e <strong>Fedora</strong>), atendem diferentes perfis de uso. O código aberto permite auditoria, personalização, estabilidade e redução de custos em servidores e desenvolvimento.</p>
+
+      <article class="card-detalhe card-largo" id="linux">
+        <h3>🐧 Linux: o que é, distribuições e vantagens do código aberto</h3>
+        <p>O <strong>Linux</strong> é, a rigor, o <strong>kernel</strong> criado por Linus Torvalds em 1991. Combinado às ferramentas do projeto GNU e a outros componentes (interface gráfica, gerenciador de pacotes, aplicativos), forma sistemas completos chamados <strong>distribuições</strong>. Hoje ele roda na grande maioria dos servidores, em todos os supercomputadores do ranking TOP500, em roteadores, TVs e, via Android, em bilhões de celulares.</p>
+
+        <div class="duas-colunas">
+          <div>
+            <h4>Principais distribuições</h4>
+            <ul class="lista-clean">
+              <li><strong>Ubuntu:</strong> a mais popular para iniciantes, com instalação simples e grande comunidade.</li>
+              <li><strong>Linux Mint:</strong> visual familiar a quem vem do Windows, leve e estável.</li>
+              <li><strong>Fedora:</strong> patrocinada pela Red Hat, traz tecnologias novas rapidamente.</li>
+              <li><strong>Debian:</strong> conhecida pela estabilidade; base de Ubuntu e Mint.</li>
+              <li><strong>Arch Linux:</strong> minimalista e totalmente personalizável, para usuários avançados.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Vantagens do código aberto</h4>
+            <ul class="lista-clean">
+              <li><strong>Transparência e auditoria:</strong> qualquer pessoa pode ler o código e encontrar falhas.</li>
+              <li><strong>Liberdade:</strong> é possível usar, estudar, modificar e redistribuir o sistema.</li>
+              <li><strong>Custo:</strong> a maioria das distribuições é gratuita, reduzindo gastos com licenças.</li>
+              <li><strong>Segurança e rapidez nas correções:</strong> comunidade global atuando em conjunto.</li>
+              <li><strong>Personalização:</strong> do ambiente gráfico ao kernel, tudo pode ser ajustado.</li>
+              <li><strong>Longevidade:</strong> roda bem em computadores mais antigos.</li>
+            </ul>
+          </div>
+        </div>
       </article>
 
-      <article class="card-detalhe">
-        <h3>🪟 Evolução do Windows</h3>
-        <p>Surgiu nos anos 1980 como ambiente gráfico para o MS-DOS e amadureceu com a linha NT (Windows XP, 7, 10 e 11), trazendo suporte a múltiplos núcleos, segurança aprimorada, recursos corporativos e integração com serviços modernos.</p>
+      <article class="card-detalhe card-largo" id="windows">
+        <h3>🪟 Windows: história e evolução</h3>
+        <p>O <strong>Windows</strong>, da Microsoft, nasceu em 1985 como uma interface gráfica que rodava sobre o MS-DOS. Na década de 1990 a empresa criou também a linha <strong>Windows NT</strong>, com núcleo mais robusto e seguro, que a partir do Windows XP passou a ser a base de todas as versões para o público geral.</p>
+
+        <ul class="versoes-windows">
+          <li><span>1985</span><strong>Windows 1.0:</strong> primeira interface gráfica da Microsoft, ainda sobre o MS-DOS.</li>
+          <li><span>1990</span><strong>Windows 3.0:</strong> primeiro grande sucesso, com janelas, ícones e gerenciador de programas.</li>
+          <li><span>1995</span><strong>Windows 95:</strong> introduziu o menu Iniciar e a barra de tarefas, e popularizou o uso doméstico do PC.</li>
+          <li><span>1998</span><strong>Windows 98:</strong> melhor suporte a USB e à internet.</li>
+          <li><span>2001</span><strong>Windows XP:</strong> unificou o público geral com o núcleo NT; muito estável e longevo.</li>
+          <li><span>2007</span><strong>Windows Vista:</strong> novo visual (Aero) e mais segurança, mas criticado pelo desempenho.</li>
+          <li><span>2009</span><strong>Windows 7:</strong> considerado um dos mais bem-sucedidos e estáveis da história.</li>
+          <li><span>2012</span><strong>Windows 8:</strong> interface voltada a telas sensíveis ao toque, com recepção dividida.</li>
+          <li><span>2015</span><strong>Windows 10:</strong> retomou o menu Iniciar e passou a receber atualizações contínuas.</li>
+          <li><span>2021</span><strong>Windows 11:</strong> visual renovado, requisitos de segurança mais rígidos e foco em produtividade.</li>
+        </ul>
       </article>
 
       <article class="card-detalhe">
@@ -260,12 +298,12 @@
   <section id="referencias" class="fundo">
     <h2>Referências Bibliográficas e de Apoio</h2>
     <ul class="lista-referencias">
-      <li>TANENBAUM, Andrew S.; BOS, Herbert. <em>Sistemas Operacionais Modernos</em>. Pearson.</li>
-      <li>SILBERSCHATZ, Abraham; GALVIN, Peter B.; GAGNE, Greg. <em>Fundamentos de Sistemas Operacionais</em>. LTC.</li>
-      <li>The Linux Kernel Archives. Disponível em: <a href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">kernel.org</a>.</li>
-      <li>Microsoft Learn / Documentação Windows & Windows Server. Disponível em: <a href="https://learn.microsoft.com/" target="_blank" rel="noopener noreferrer">learn.microsoft.com</a>.</li>
-      <li>Apple Support / macOS & iOS. Disponível em: <a href="https://support.apple.com/" target="_blank" rel="noopener noreferrer">support.apple.com</a>.</li>
-      <li>Pixabay (imagens) e Adobe Color (contraste e harmonia de cores). Disponíveis em: <a href="https://pixabay.com/pt/" target="_blank" rel="noopener noreferrer">pixabay.com</a> e <a href="https://color.adobe.com/br/create/color-contrast-analyzer" target="_blank" rel="noopener noreferrer">color.adobe.com</a>.</li>
+      <li>TANENBAUM, Andrew S.; BOS, Herbert. <em>Sistemas Operacionais Modernos</em>. 4. ed. São Paulo: Pearson, 2016.</li>
+      <li>SILBERSCHATZ, Abraham; GALVIN, Peter B.; GAGNE, Greg. <em>Fundamentos de Sistemas Operacionais</em>. 9. ed. Rio de Janeiro: LTC, 2015.</li>
+      <li>THE LINUX KERNEL ARCHIVES. Disponível em: <a href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">kernel.org</a>. Acesso em: 3 dez. 2026.</li>
+      <li>MICROSOFT. <em>Microsoft Learn: documentação Windows e Windows Server</em>. Disponível em: <a href="https://learn.microsoft.com/" target="_blank" rel="noopener noreferrer">learn.microsoft.com</a>. Acesso em: 3 dez. 2026.</li>
+      <li>APPLE. <em>Suporte Apple: macOS e iOS</em>. Disponível em: <a href="https://support.apple.com/" target="_blank" rel="noopener noreferrer">support.apple.com</a>. Acesso em: 3 dez. 2026.</li>
+      <li>PIXABAY (imagem do cabeçalho) e ADOBE COLOR (contraste e harmonia de cores). Disponíveis em: <a href="https://pixabay.com/pt/" target="_blank" rel="noopener noreferrer">pixabay.com</a> e <a href="https://color.adobe.com/br/create/color-contrast-analyzer" target="_blank" rel="noopener noreferrer">color.adobe.com</a>. Acesso em: 3 dez. 2026.</li>
     </ul>
   </section>
 
