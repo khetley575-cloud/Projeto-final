@@ -710,6 +710,50 @@ footer {
   * {
     scroll-behavior: auto;
   }
+  /* ===== FUNDO ANIMADO ELETRÔNICO ===== */
+#fundo-matrix {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== CADA SEÇÃO VIRA UM BLOCO ===== */
+section:not(.hero) {
+  width: calc(100% - 32px);
+  max-width: 1200px;
+  margin: 32px auto;
+  padding: 56px 6%;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(22, 136, 232, 0.35);
+  box-shadow: 0 0 30px rgba(22, 136, 232, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+section.fundo:not(.hero) {
+  background: rgba(234, 241, 249, 0.96);
+}
+
+/* modo escuro */
+body.dark section:not(.hero) {
+  background: rgba(8, 16, 30, 0.94);
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.18);
+}
+
+body.dark section.fundo:not(.hero) {
+  background: rgba(13, 24, 44, 0.95);
+}
+
+@media (max-width: 720px) {
+  section:not(.hero) {
+    padding: 40px 5%;
+    margin: 20px auto;
+  }
+}
 
   body.dark #bg-suave-escuro::before {
     animation: none;
