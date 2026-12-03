@@ -720,42 +720,86 @@ footer {
   pointer-events: none;
 }
 
-/* ===== CADA SEÇÃO VIRA UM BLOCO ===== */
-section:not(.hero) {
-  width: calc(100% - 32px);
-  max-width: 1200px;
-  margin: 32px auto;
-  padding: 56px 6%;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(22, 136, 232, 0.35);
-  box-shadow: 0 0 30px rgba(22, 136, 232, 0.18);
-  backdrop-filter: blur(6px);
+/* ===== SEÇÕES TRANSPARENTES: a animação aparece no site todo ===== */
+section:not(.hero),
+section.fundo:not(.hero),
+body.dark section:not(.hero),
+body.dark section.fundo:not(.hero) {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 60px 8%;
 }
 
-section.fundo:not(.hero) {
-  background: rgba(234, 241, 249, 0.96);
+/* ===== BLOCOS SÓ ONDE HÁ TEXTO ===== */
+/* título e texto de introdução de cada seção */
+section:not(.hero) h2,
+section:not(.hero) > p {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(22, 136, 232, 0.35);
+  box-shadow: 0 0 24px rgba(22, 136, 232, 0.18);
+  border-radius: 16px;
+}
+
+section:not(.hero) h2 {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 20px;
+  padding: 10px 28px;
+}
+
+section:not(.hero) > p {
+  padding: 18px 26px;
+}
+
+/* esconde o parágrafo vazio do resultado do quiz */
+section:not(.hero) > p:empty {
+  display: none;
+}
+
+/* lista de referências */
+.lista-referencias {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(22, 136, 232, 0.35);
+  border-radius: 16px;
+  padding: 24px 28px 24px 48px;
 }
 
 /* modo escuro */
-body.dark section:not(.hero) {
+body.dark section:not(.hero) h2,
+body.dark section:not(.hero) > p,
+body.dark .lista-referencias {
   background: rgba(8, 16, 30, 0.94);
   border-color: rgba(56, 189, 248, 0.4);
-  box-shadow: 0 0 30px rgba(56, 189, 248, 0.18);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
 }
 
-body.dark section.fundo:not(.hero) {
-  background: rgba(13, 24, 44, 0.95);
+/* topo (hero): sem a imagem, com o texto em bloco escuro */
+.hero {
+  background: transparent;
+}
+
+.hero-content {
+  background: rgba(8, 16, 30, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+  border-radius: 20px;
+  padding: 40px;
 }
 
 @media (max-width: 720px) {
-  section:not(.hero) {
+  section:not(.hero),
+  section.fundo:not(.hero),
+  body.dark section:not(.hero),
+  body.dark section.fundo:not(.hero) {
     padding: 40px 5%;
-    margin: 20px auto;
   }
-}
 
-  body.dark #bg-suave-escuro::before {
-    animation: none;
+  .hero-content {
+    padding: 28px 22px;
   }
 }
