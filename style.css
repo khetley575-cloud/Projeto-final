@@ -516,6 +516,78 @@ tbody tr:hover td {
   line-height: 1.68;
 }
 
+/* NOVO: banners dos cards (substituem as imagens repetidas) */
+.card-banner {
+  height: 150px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  color: #ffffff;
+}
+
+.banner-windows { background: linear-gradient(135deg, #0a5fb4, #38a3f5); }
+.banner-macos   { background: linear-gradient(135deg, #3b4252, #8892a6); }
+.banner-linux   { background: linear-gradient(135deg, #1c1c1c, #e95420); }
+.banner-android { background: linear-gradient(135deg, #0b6b3a, #3ddc84); }
+.banner-ios     { background: linear-gradient(135deg, #1d2b64, #6a85d6); }
+.banner-server  { background: linear-gradient(135deg, #101d35, #1688e8); }
+
+/* NOVO: cards de aprofundamento que ocupam a linha toda */
+.card-largo {
+  grid-column: 1 / -1;
+}
+
+.card-largo > p {
+  margin-bottom: 20px;
+}
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.duas-colunas h4 {
+  color: var(--azul-titulo);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+/* NOVO: lista de versões do Windows */
+.versoes-windows {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.versoes-windows li {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-claro);
+  border-left: 3px solid var(--azul-destaque);
+  font-size: 15px;
+  color: #334155;
+}
+
+.versoes-windows li span {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e6f2fc;
+  color: #1065b5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.versoes-windows strong {
+  color: var(--azul-titulo);
+}
+
 #quiz {
   text-align: center;
 }
@@ -689,6 +761,26 @@ body.dark tbody tr:hover td {
 
 body.dark .lista-referencias a {
   color: #7dd3fc;
+}
+
+/* NOVO: modo escuro dos blocos de Linux e Windows */
+body.dark .duas-colunas h4 {
+  color: #93c5fd;
+}
+
+body.dark .versoes-windows li {
+  background: #131c2e;
+  border-left-color: #38bdf8;
+  color: #cbd5e1;
+}
+
+body.dark .versoes-windows li span {
+  background: #172554;
+  color: #93c5fd;
+}
+
+body.dark .versoes-windows strong {
+  color: #f1f5f9;
 }
 
 footer {
