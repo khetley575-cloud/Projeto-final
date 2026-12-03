@@ -31,61 +31,20 @@ footer {
   z-index: 1;
 }
 
-/* Camada de ondas de CPU no modo escuro */
-#bg-ondas-cpu {
+/* Camada de números/caracteres caindo no modo escuro */
+#bg-chuva-digital {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
   opacity: 0;
   transition: opacity 0.45s ease;
 }
 
-body.dark #bg-ondas-cpu {
+body.dark #bg-chuva-digital {
   opacity: 1;
-}
-
-.onda-cpu {
-  position: absolute;
-  left: -20%;
-  width: 140%;
-  height: 230px;
-  border-radius: 45%;
-  filter: blur(26px);
-  will-change: transform;
-}
-
-.onda-cpu.onda-1 {
-  top: 12%;
-  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.28), rgba(22, 136, 232, 0.08) 65%, transparent 80%);
-  animation: pulsarOnda 13s ease-in-out 0s infinite alternate;
-}
-
-.onda-cpu.onda-2 {
-  top: 46%;
-  height: 260px;
-  background: radial-gradient(ellipse at center, rgba(22, 136, 232, 0.30), rgba(56, 189, 248, 0.07) 65%, transparent 80%);
-  animation: pulsarOnda 16s ease-in-out -4s infinite alternate;
-}
-
-.onda-cpu.onda-3 {
-  top: 76%;
-  height: 210px;
-  background: radial-gradient(ellipse at center, rgba(125, 211, 252, 0.22), rgba(37, 99, 235, 0.08) 65%, transparent 80%);
-  animation: pulsarOnda 18s ease-in-out -8s infinite alternate;
-}
-
-@keyframes pulsarOnda {
-  0% {
-    transform: translate3d(-4%, -12px, 0) scaleY(0.92);
-  }
-  50% {
-    transform: translate3d(3%, 14px, 0) scaleY(1.08);
-  }
-  100% {
-    transform: translate3d(-2%, -14px, 0) scaleY(0.96);
-  }
 }
 
 header {
@@ -619,19 +578,19 @@ button:hover {
   text-decoration: underline;
 }
 
-/* MODO ESCURO LIMPO COM ONDAS DE CPU */
+/* MODO ESCURO COM CHUVA DE NÚMEROS/CÓDIGO */
 body.dark {
-  background-color: #070d1a;
+  background-color: #050a07;
   color: #e2e8f0;
 }
 
 body.dark section {
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(8, 15, 11, 0.72);
   color: #e2e8f0;
 }
 
 body.dark section.fundo {
-  background: rgba(17, 29, 51, 0.78);
+  background: rgba(10, 20, 14, 0.78);
   color: #e2e8f0;
 }
 
@@ -640,7 +599,7 @@ body.dark section > p {
 }
 
 body.dark section h2 {
-  color: #7dd3fc;
+  color: #4ade80;
 }
 
 body.dark .painel,
@@ -648,29 +607,30 @@ body.dark .subgrupo,
 body.dark .card,
 body.dark .timeline div,
 body.dark .card-detalhe {
-  background: rgba(30, 41, 59, 0.92);
+  background: rgba(18, 28, 23, 0.9);
   color: #e2e8f0;
-  border-color: #334155;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  border-color: #24382d;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 body.dark .timeline div::before {
-  border-color: #0f172a;
+  border-color: #080f0b;
 }
 
-body.dark .periodo-tag {
-  background: #172554;
-  color: #7dd3fc;
+body.dark .periodo-tag,
+body.dark .categoria-tag {
+  background: #11291b;
+  color: #86efac;
 }
 
 body.dark .painel h3 {
-  background: #172554;
-  color: #93c5fd;
+  background: #11291b;
+  color: #86efac;
 }
 
 body.dark .lista-clean li {
-  background: #131c2e;
-  border-left-color: #38bdf8;
+  background: #0d1712;
+  border-left-color: #22c55e;
   color: #cbd5e1;
 }
 
@@ -682,7 +642,7 @@ body.dark .subgrupo h3,
 body.dark .card h3,
 body.dark .timeline h3,
 body.dark .card-detalhe h3 {
-  color: #93c5fd;
+  color: #86efac;
 }
 
 body.dark .subgrupo p,
@@ -692,46 +652,41 @@ body.dark .card-detalhe p {
   color: #cbd5e1;
 }
 
-body.dark .categoria-tag {
-  background: #172554;
-  color: #93c5fd;
-}
-
 body.dark .link-so {
-  background: #2563eb;
+  background: #15803d;
   color: #ffffff;
 }
 
 body.dark .link-so:hover {
-  background: #38bdf8;
-  color: #0f172a;
+  background: #22c55e;
+  color: #050a07;
 }
 
 body.dark table {
-  background: rgba(30, 41, 59, 0.95);
+  background: rgba(18, 28, 23, 0.94);
   color: #e2e8f0;
 }
 
 body.dark th {
-  background: #172554;
-  color: #ffffff;
+  background: #11291b;
+  color: #dcfce7;
 }
 
 body.dark th,
 body.dark td {
-  border-color: #334155;
+  border-color: #24382d;
 }
 
 body.dark tr:nth-child(even) {
-  background: #243247;
+  background: #15241c;
 }
 
 body.dark tbody tr:hover td {
-  background: #1e3a5f;
+  background: #1a3325;
 }
 
 body.dark .lista-referencias a {
-  color: #7dd3fc;
+  color: #4ade80;
 }
 
 footer {
@@ -765,9 +720,5 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto;
-  }
-
-  .onda-cpu {
-    animation: none;
   }
 }
