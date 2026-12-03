@@ -17,75 +17,6 @@ botoesQuiz.forEach((botao) => {
   });
 });
 
-// CHUVA DE NÚMEROS / CARACTERES MAIS LENTA NO MODO ESCURO
-const canvas = document.getElementById("bg-chuva-digital");
-const ctx = canvas ? canvas.getContext("2d") : null;
-const caracteres = "0101010123456789ABCDEF<>/{}[]$#@";
-const tamanhoFonte = 15;
-
-let colunas = 0;
-let gotas = [];
-let animacaoId = null;
-
-function configurarCanvas() {
-  if (!canvas || !ctx) return;
-
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  colunas = Math.floor(canvas.width / tamanhoFonte);
-  gotas = Array.from({ length: colunas }, () => Math.random() * -40);
-}
-
-function desenharChuva() {
-  if (!canvas || !ctx || !document.body.classList.contains("dark")) return;
-
-  ctx.fillStyle = "rgba(5, 10, 7, 0.09)";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  ctx.font = `700 ${tamanhoFonte}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
-
-  for (let i = 0; i < gotas.length; i++) {
-    const texto = caracteres[Math.floor(Math.random() * caracteres.length)];
-    const x = i * tamanhoFonte;
-    const y = gotas[i] * tamanhoFonte;
-
-    ctx.fillStyle = i % 7 === 0 ? "rgba(187, 247, 208, 0.82)" : "rgba(74, 222, 128, 0.48)";
-    ctx.fillText(texto, x, y);
-
-    if (y > canvas.height && Math.random() > 0.98) {
-      gotas[i] = 0;
-    }
-
-    // Velocidade mais lenta e suave
-    gotas[i] += 0.24 + (i % 4) * 0.08;
-  }
-
-  animacaoId = requestAnimationFrame(desenharChuva);
-}
-
-function iniciarChuva() {
-  if (!canvas || !ctx || animacaoId !== null) return;
-  configurarCanvas();
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  desenharChuva();
-}
-
-function pararChuva() {
-  if (animacaoId !== null) {
-    cancelAnimationFrame(animacaoId);
-    animacaoId = null;
-  }
-  if (canvas && ctx) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
-}
-
-window.addEventListener("resize", () => {
-  if (document.body.classList.contains("dark")) {
-    configurarCanvas();
-  }
-});
-
 // ALTERNÂNCIA DE TEMA (CLARO / ESCURO)
 const botaoTema = document.getElementById("tema");
 
@@ -95,9 +26,7 @@ botaoTema.addEventListener("click", () => {
 
   if (estaEscuro) {
     botaoTema.textContent = "☀️ Modo claro";
-    iniciarChuva();
   } else {
     botaoTema.textContent = "🌙 Modo escuro";
-    pararChuva();
   }
 });
