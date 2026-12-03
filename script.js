@@ -17,7 +17,7 @@ botoesQuiz.forEach((botao) => {
   });
 });
 
-// CHUVA DE NÚMEROS / CARACTERES NO MODO ESCURO
+// CHUVA DE NÚMEROS / CARACTERES MAIS LENTA NO MODO ESCURO
 const canvas = document.getElementById("bg-chuva-digital");
 const ctx = canvas ? canvas.getContext("2d") : null;
 const caracteres = "0101010123456789ABCDEF<>/{}[]$#@";
@@ -39,8 +39,7 @@ function configurarCanvas() {
 function desenharChuva() {
   if (!canvas || !ctx || !document.body.classList.contains("dark")) return;
 
-  // Rastro suave para os números irem sumindo ao descer
-  ctx.fillStyle = "rgba(5, 10, 7, 0.14)";
+  ctx.fillStyle = "rgba(5, 10, 7, 0.09)";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   ctx.font = `700 ${tamanhoFonte}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
@@ -50,15 +49,15 @@ function desenharChuva() {
     const x = i * tamanhoFonte;
     const y = gotas[i] * tamanhoFonte;
 
-    // Cabeça mais clara/brilhante e corpo em verde digital
-    ctx.fillStyle = i % 7 === 0 ? "rgba(187, 247, 208, 0.85)" : "rgba(74, 222, 128, 0.52)";
+    ctx.fillStyle = i % 7 === 0 ? "rgba(187, 247, 208, 0.82)" : "rgba(74, 222, 128, 0.48)";
     ctx.fillText(texto, x, y);
 
-    if (y > canvas.height && Math.random() > 0.972) {
+    if (y > canvas.height && Math.random() > 0.98) {
       gotas[i] = 0;
     }
 
-    gotas[i] += 0.65 + (i % 4) * 0.18;
+    // Velocidade mais lenta e suave
+    gotas[i] += 0.24 + (i % 4) * 0.08;
   }
 
   animacaoId = requestAnimationFrame(desenharChuva);
