@@ -46,17 +46,7 @@ botaoTema.addEventListener("click", () => {
     canvas.height = window.innerHeight;
     colunas = Math.floor(canvas.width / tamanho);
     gotas = Array.from({ length: colunas }, () => Math.random() * -60);
-    limpar();
-  }
-
-  function tema() {
-    return document.body.classList.contains("dark")
-      ? { fundo: "9, 15, 29", rastro: "rgba(9, 15, 29, 0.10)", letra: "#22c55e" }
-      : { fundo: "248, 250, 252", rastro: "rgba(248, 250, 252, 0.12)", letra: "rgba(22, 136, 232, 0.55)" };
-  }
-
-  function limpar() {
-    ctx.fillStyle = `rgb(${tema().fundo})`;
+    ctx.fillStyle = "rgb(5, 11, 20)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
 
@@ -66,10 +56,9 @@ botaoTema.addEventListener("click", () => {
     if (agora - ultimo < 40) return; // ~25 quadros por segundo
     ultimo = agora;
 
-    const t = tema();
-    ctx.fillStyle = t.rastro;
+    ctx.fillStyle = "rgba(5, 11, 20, 0.10)"; // rastro
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = t.letra;
+    ctx.fillStyle = "#22c55e";
     ctx.font = tamanho + "px monospace";
 
     for (let i = 0; i < colunas; i++) {
@@ -82,10 +71,7 @@ botaoTema.addEventListener("click", () => {
 
   configurar();
   window.addEventListener("resize", configurar);
-  // troca de tema: limpa o rastro antigo na hora
-  new MutationObserver(limpar).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
-  // respeita quem desativa animações no sistema
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     requestAnimationFrame(desenhar);
   }
